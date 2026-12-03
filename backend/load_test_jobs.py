@@ -16,7 +16,7 @@ django.setup()
 
 from django.contrib.auth import get_user_model
 
-from peeldb.models import City, Company, Industry, JobPost, Qualification, Skill
+from peeldb.models import City, Company, Country, Industry, JobPost, Qualification, Skill, State
 
 User = get_user_model()
 
@@ -61,12 +61,27 @@ def load_test_jobs():
 
     company, recruiter = get_or_create_company()
 
-    # Get some cities
+    # Ensure Indian tech hub cities exist for standalone seeding
+    india, _ = Country.objects.get_or_create(
+        slug="india", defaults={"name": "India", "status": "Enabled"}
+    )
+    indian_hubs = [
+        ("Indore", "indore", "Madhya Pradesh", "madhya-pradesh"),
+        ("Bengaluru", "bengaluru", "Karnataka", "karnataka"),
+        ("Pune", "pune", "Maharashtra", "maharashtra"),
+        ("Hyderabad", "hyderabad", "Telangana", "telangana"),
+        ("Mumbai", "mumbai", "Maharashtra", "maharashtra"),
+    ]
+    for city_name, city_slug, state_name, state_slug in indian_hubs:
+        state_obj, _ = State.objects.get_or_create(
+            slug=state_slug,
+            defaults={"name": state_name, "country": india, "status": "Enabled"},
+        )
+        City.objects.get_or_create(
+            slug=city_slug,
+            defaults={"name": city_name, "state": state_obj, "status": "Enabled"},
+        )
     cities = list(City.objects.filter(status="Enabled")[:10])
-    if not cities:
-        print("No cities found. Please load cities fixture first.")
-        print("Run: python manage.py loaddata cities.json")
-        return
 
     # Get some skills
     skills = list(Skill.objects.filter(status="Active")[:20])
