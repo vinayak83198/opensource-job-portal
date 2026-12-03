@@ -1,0 +1,13 @@
+[Unit]
+Description=Gunicorn daemon for PeelJobs Django Job Portal
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/opensource-job-portal/backend
+EnvironmentFile=/home/ubuntu/opensource-job-portal/backend/.env
+ExecStart=/home/ubuntu/.local/bin/uv run gunicorn jobsp.wsgi:application --workers 2 --bind 127.0.0.1:8000
+
+[Install]
+WantedBy=multi-user.target
