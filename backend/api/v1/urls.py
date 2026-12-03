@@ -4,6 +4,8 @@ API v1 URL routing
 
 from django.urls import include, path
 
+from api.v1.insights import MarketInsightsView
+
 app_name = "v1"
 
 urlpatterns = [
@@ -13,6 +15,7 @@ urlpatterns = [
     path("skills/", include("api.v1.skills.urls")),
     path("employment/", include("api.v1.employment.urls")),
     path("jobs/", include("api.v1.jobs.urls")),
+    path("market-insights/", MarketInsightsView.as_view(), name="market-insights"),
     path("alerts/", include("api.v1.alerts.urls", namespace="alerts")),
     path("recruiters/", include("api.v1.recruiters.urls", namespace="recruiters")),
     path("companies/", include("api.v1.companies.urls")),
