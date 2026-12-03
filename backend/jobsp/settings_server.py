@@ -18,8 +18,8 @@ SESSION_COOKIE_DOMAIN = ".peeljobs.com"  # Note: leading dot is important
 CSRF_COOKIE_DOMAIN = ".peeljobs.com"
 
 # Ensure cookies are secure in production
-SESSION_COOKIE_SECURE = True  # Only send over HTTPS
-CSRF_COOKIE_SECURE = True
+SESSION_COOKIE_SECURE = SECURE_SSL_REDIRECT  # Only send over HTTPS
+CSRF_COOKIE_SECURE = SECURE_SSL_REDIRECT
 SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"
 
@@ -35,7 +35,7 @@ CSRF_COOKIE_SAMESITE = "Lax"
 # every request as plain HTTP and will redirect forever. Add the header before
 # deploying this change.
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
-SECURE_SSL_REDIRECT = True
+SECURE_SSL_REDIRECT = os.getenv("SECURE_SSL_REDIRECT", "False").lower() == "true"
 
 # HSTS: one year, applied to subdomains (recruiter.peeljobs.com etc., which
 # already share cookies via the .peeljobs.com domain above). Reversible by
