@@ -39,14 +39,14 @@ def get_or_create_company():
 
     # Get or create a company
     company, created = Company.objects.get_or_create(
-        name="Test Tech Company",
+        name="InfoBeans Technologies",
         defaults={
-            "slug": "test-tech-company",
+            "slug": "infobeans-technologies",
             "company_type": "Company",
             "is_active": True,
             "profile": "A leading technology company specializing in software development.",
-            "address": "123 Tech Park, Bangalore",
-            "website": "https://testtech.com",
+            "address": "Crystal IT Park, Indore, MP",
+            "website": "https://infobeans.com",
             "phone_number": "9876543210",
         },
     )
