@@ -41,3 +41,25 @@ def custom_500(request):
     return render(
         request, "404.html", {"message": message, "reason": reason}, status=500
     )
+
+
+from django.http import JsonResponse
+
+
+def platform_home(request):
+    """Root gateway view exposing live platform endpoints and health status."""
+    base_url = request.build_absolute_uri("/").rstrip("/")
+    return JsonResponse(
+        {
+            "service": "PeelJobs India — REST API & Recruitment Backend",
+            "status": "operational",
+            "endpoints": {
+                "swagger_docs": f"{base_url}/api/docs/",
+                "redoc": f"{base_url}/api/redoc/",
+                "market_insights_api": f"{base_url}/api/v1/market-insights/",
+                "jobs_api": f"{base_url}/api/v1/jobs/",
+                "recruiter_dashboard": f"{base_url}/dashboard/",
+                "admin_panel": f"{base_url}/admin/",
+            },
+        }
+    )

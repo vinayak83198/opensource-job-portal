@@ -35,7 +35,7 @@ from psite.sitemaps import (
     SkillSitemap,
     StaticPagesSitemap,
 )
-from psite.views import custom_404, custom_500
+from psite.views import custom_404, custom_500, platform_home
 
 sitemaps = {
     "jobs": JobPostSitemap,
@@ -48,6 +48,7 @@ sitemaps = {
 }
 
 urlpatterns = [
+    path("", platform_home, name="platform-home"),
     url(r"^admin/", admin.site.urls),
     url(r"^dashboard/", include("dashboard.urls", namespace="dashboard")),
     url(r"tickets/", include("tickets.urls", namespace="tickets")),
